@@ -1,0 +1,25 @@
+name: Rename pmax-marketing.html to index.html
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          if [ -f pmax-marketing.html ] && [ ! -f index.html ]; then
+            git mv pmax-marketing.html index.html
+            git config user.name "omaleprecious"
+            git config user.email "omaleprecious@users.noreply.github.com"
+            git commit -m "Rename pmax-marketing.html to index.html"
+            git push
+          else
+            echo "Nothing to rename"
+            ls -la
+          fi
